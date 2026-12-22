@@ -1,0 +1,264 @@
+{
+  "schema": "personal-data-dictionary",
+  "version": "1.0",
+  "updated_at": "2026-12-21",
+  "sensitivity_levels": ["public", "internal", "sensitive", "highly_sensitive"],
+  "categories": {
+    "basic": {
+      "name": "基本信息",
+      "fields": {
+        "name": {"label": "姓名", "type": "string", "example": "张三", "sensitivity": "internal"},
+        "nickname": {"label": "昵称", "type": "string", "example": "小张", "sensitivity": "internal"},
+        "gender": {"label": "性别", "type": "string", "example": "男", "sensitivity": "internal"},
+        "birth_date": {"label": "出生日期", "type": "date", "example": "1990-01-01", "sensitivity": "internal"},
+        "age": {"label": "年龄", "type": "integer", "example": 36, "sensitivity": "internal"},
+        "nationality": {"label": "国籍", "type": "string", "example": "中国", "sensitivity": "internal"},
+        "ethnicity": {"label": "民族", "type": "string", "example": "汉族", "sensitivity": "internal"},
+        "native_place": {"label": "籍贯", "type": "string", "example": "北京", "sensitivity": "internal"},
+        "marital_status": {"label": "婚姻状况", "type": "string", "example": "未婚", "sensitivity": "internal"},
+        "blood_type": {"label": "血型", "type": "string", "example": "A", "sensitivity": "internal"},
+        "zodiac": {"label": "星座", "type": "string", "example": "摩羯座", "sensitivity": "internal"},
+        "photo": {"label": "照片", "type": "string", "example": "photo.jpg", "sensitivity": "sensitive"},
+        "id_number": {"label": "证件号", "type": "string", "example": "110101199001011234", "sensitivity": "highly_sensitive"},
+        "household_register": {"label": "户籍", "type": "string", "example": "北京", "sensitivity": "sensitive"},
+        "political_status": {"label": "政治面貌", "type": "string", "example": "群众", "sensitivity": "internal"},
+        "religion": {"label": "宗教信仰", "type": "string", "example": "无", "sensitivity": "internal"}
+      }
+    },
+    "health": {
+      "name": "身体与健康",
+      "fields": {
+        "height_cm": {"label": "身高(cm)", "type": "number", "example": 175, "sensitivity": "internal"},
+        "weight_kg": {"label": "体重(kg)", "type": "number", "example": 68, "sensitivity": "internal"},
+        "bmi": {"label": "BMI", "type": "number", "example": 22.2, "sensitivity": "internal"},
+        "body_fat_rate": {"label": "体脂率", "type": "number", "example": 18.5, "sensitivity": "internal"},
+        "vision_left_degree": {"label": "左眼度数", "type": "number", "example": -3.5, "sensitivity": "internal"},
+        "vision_right_degree": {"label": "右眼度数", "type": "number", "example": -3.25, "sensitivity": "internal"},
+        "astigmatism_left": {"label": "左眼散光", "type": "number", "example": 0.5, "sensitivity": "internal"},
+        "astigmatism_right": {"label": "右眼散光", "type": "number", "example": 0.5, "sensitivity": "internal"},
+        "pupil_distance": {"label": "瞳距", "type": "number", "example": 62, "sensitivity": "internal"},
+        "hearing": {"label": "听力", "type": "string", "example": "正常", "sensitivity": "internal"},
+        "blood_pressure": {"label": "血压", "type": "string", "example": "120/80", "sensitivity": "sensitive"},
+        "heart_rate": {"label": "心率", "type": "integer", "example": 72, "sensitivity": "sensitive"},
+        "allergy_history": {"label": "过敏史", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "medical_history": {"label": "病史", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "medication": {"label": "用药", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "vaccination": {"label": "疫苗", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "physical_exam_date": {"label": "体检日期", "type": "date", "example": "2026-12-01", "sensitivity": "sensitive"},
+        "sleep_hours": {"label": "睡眠时长", "type": "number", "example": 7.5, "sensitivity": "internal"},
+        "exercise_frequency": {"label": "运动频率", "type": "string", "example": "每周3次", "sensitivity": "internal"},
+        "diet_preference": {"label": "饮食偏好", "type": "string", "example": "均衡", "sensitivity": "internal"},
+        "smoking": {"label": "吸烟", "type": "boolean", "example": false, "sensitivity": "internal"},
+        "drinking": {"label": "饮酒", "type": "boolean", "example": false, "sensitivity": "internal"},
+        "dental_status": {"label": "牙科情况", "type": "string", "example": "正常", "sensitivity": "sensitive"},
+        "fertility_status": {"label": "生育情况", "type": "string", "example": "未育", "sensitivity": "sensitive"}
+      }
+    },
+    "contact_social": {
+      "name": "联系方式与社会关系",
+      "fields": {
+        "phone": {"label": "手机号", "type": "string", "example": "13800000000", "sensitivity": "sensitive"},
+        "email": {"label": "邮箱", "type": "string", "example": "name@example.com", "sensitivity": "sensitive"},
+        "address": {"label": "现居地址", "type": "string", "example": "北京市朝阳区", "sensitivity": "sensitive"},
+        "hometown_address": {"label": "老家地址", "type": "string", "example": "北京市海淀区", "sensitivity": "sensitive"},
+        "emergency_contact": {"label": "紧急联系人", "type": "string", "example": "李四", "sensitivity": "sensitive"},
+        "emergency_phone": {"label": "紧急电话", "type": "string", "example": "13900000000", "sensitivity": "sensitive"},
+        "wechat": {"label": "微信", "type": "string", "example": "wxid_xxx", "sensitivity": "sensitive"},
+        "qq": {"label": "QQ", "type": "string", "example": "123456789", "sensitivity": "sensitive"},
+        "social_accounts": {"label": "社交账号", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "family_members": {"label": "家庭成员", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "parents": {"label": "父母", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "spouse": {"label": "配偶", "type": "object", "example": {}, "sensitivity": "sensitive"},
+        "children": {"label": "子女", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "friends": {"label": "朋友", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "colleagues": {"label": "同事", "type": "array", "example": [], "sensitivity": "internal"},
+        "mentor": {"label": "导师", "type": "object", "example": {}, "sensitivity": "internal"},
+        "relationship_status": {"label": "关系状态", "type": "string", "example": "单身", "sensitivity": "internal"}
+      }
+    },
+    "education_career": {
+      "name": "教育职业",
+      "fields": {
+        "education_level": {"label": "学历", "type": "string", "example": "本科", "sensitivity": "internal"},
+        "school": {"label": "学校", "type": "string", "example": "某大学", "sensitivity": "internal"},
+        "major": {"label": "专业", "type": "string", "example": "计算机", "sensitivity": "internal"},
+        "graduation_date": {"label": "毕业时间", "type": "date", "example": "2012-06-30", "sensitivity": "internal"},
+        "certificates": {"label": "证书", "type": "array", "example": [], "sensitivity": "internal"},
+        "languages": {"label": "语言能力", "type": "array", "example": [], "sensitivity": "internal"},
+        "skills": {"label": "技能", "type": "array", "example": [], "sensitivity": "internal"},
+        "employer": {"label": "工作单位", "type": "string", "example": "某公司", "sensitivity": "sensitive"},
+        "job_title": {"label": "职位", "type": "string", "example": "工程师", "sensitivity": "sensitive"},
+        "industry": {"label": "行业", "type": "string", "example": "互联网", "sensitivity": "internal"},
+        "work_start_date": {"label": "入职时间", "type": "date", "example": "2020-01-01", "sensitivity": "internal"},
+        "work_years": {"label": "工龄", "type": "number", "example": 6, "sensitivity": "internal"},
+        "salary": {"label": "薪资", "type": "number", "example": 20000, "sensitivity": "sensitive"},
+        "social_security": {"label": "社保", "type": "string", "example": "已缴纳", "sensitivity": "sensitive"},
+        "housing_fund": {"label": "公积金", "type": "string", "example": "已缴纳", "sensitivity": "sensitive"},
+        "career_goal": {"label": "职业目标", "type": "string", "example": "技术专家", "sensitivity": "internal"}
+      }
+    },
+    "housing": {
+      "name": "居住与房租",
+      "fields": {
+        "housing_type": {"label": "住房类型", "type": "string", "example": "整租", "sensitivity": "internal"},
+        "current_address": {"label": "现住址", "type": "string", "example": "北京市朝阳区", "sensitivity": "sensitive"},
+        "rent_monthly": {"label": "月租", "type": "number", "example": 3500, "sensitivity": "sensitive"},
+        "rent_deposit": {"label": "押金", "type": "number", "example": 7000, "sensitivity": "sensitive"},
+        "lease_start": {"label": "租期开始", "type": "date", "example": "2026-01-01", "sensitivity": "sensitive"},
+        "lease_end": {"label": "租期结束", "type": "date", "example": "2027-01-01", "sensitivity": "sensitive"},
+        "landlord": {"label": "房东", "type": "string", "example": "王先生", "sensitivity": "sensitive"},
+        "roommates": {"label": "室友", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "utilities": {"label": "水电燃气", "type": "number", "example": 300, "sensitivity": "sensitive"},
+        "property_fee": {"label": "物业费", "type": "number", "example": 100, "sensitivity": "sensitive"},
+        "internet_fee": {"label": "网费", "type": "number", "example": 100, "sensitivity": "sensitive"},
+        "commute_time": {"label": "通勤时间", "type": "integer", "example": 40, "sensitivity": "internal"},
+        "commute_method": {"label": "通勤方式", "type": "string", "example": "地铁", "sensitivity": "internal"}
+      }
+    },
+    "assets": {
+      "name": "资产",
+      "fields": {
+        "cash": {"label": "现金", "type": "number", "example": 2000, "sensitivity": "sensitive"},
+        "bank_deposit": {"label": "银行存款", "type": "number", "example": 100000, "sensitivity": "sensitive"},
+        "wealth_management": {"label": "理财", "type": "number", "example": 50000, "sensitivity": "sensitive"},
+        "stocks": {"label": "股票", "type": "number", "example": 30000, "sensitivity": "sensitive"},
+        "funds": {"label": "基金", "type": "number", "example": 20000, "sensitivity": "sensitive"},
+        "crypto": {"label": "加密货币", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "property": {"label": "房产", "type": "object", "example": {}, "sensitivity": "sensitive"},
+        "vehicle": {"label": "车辆", "type": "object", "example": {}, "sensitivity": "sensitive"},
+        "electronics": {"label": "电子设备", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "phone": {"label": "手机", "type": "object", "example": {}, "sensitivity": "sensitive"},
+        "laptop": {"label": "电脑", "type": "object", "example": {}, "sensitivity": "sensitive"},
+        "tablet": {"label": "平板", "type": "object", "example": {}, "sensitivity": "sensitive"},
+        "camera": {"label": "相机", "type": "object", "example": {}, "sensitivity": "sensitive"},
+        "headphones": {"label": "耳机", "type": "object", "example": {}, "sensitivity": "sensitive"},
+        "hard_drive": {"label": "硬盘", "type": "object", "example": {}, "sensitivity": "sensitive"},
+        "valuables": {"label": "贵重物品", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "collections": {"label": "收藏", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "receivables": {"label": "应收款", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "deposits": {"label": "押金", "type": "number", "example": 7000, "sensitivity": "sensitive"},
+        "current_value": {"label": "当前估值", "type": "number", "example": 0, "sensitivity": "sensitive"}
+      }
+    },
+    "liabilities_expenses": {
+      "name": "负债与支出",
+      "fields": {
+        "mortgage": {"label": "房贷", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "car_loan": {"label": "车贷", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "credit_card_debt": {"label": "信用卡欠款", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "consumer_loan": {"label": "消费贷", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "borrowings": {"label": "借款", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "credit_limit": {"label": "授信额度", "type": "number", "example": 50000, "sensitivity": "sensitive"},
+        "monthly_repayment": {"label": "月还款", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "rent_expense": {"label": "房租支出", "type": "number", "example": 3500, "sensitivity": "sensitive"},
+        "food_expense": {"label": "餐饮", "type": "number", "example": 1500, "sensitivity": "sensitive"},
+        "transport_expense": {"label": "交通", "type": "number", "example": 300, "sensitivity": "sensitive"},
+        "communication_expense": {"label": "通讯", "type": "number", "example": 100, "sensitivity": "sensitive"},
+        "utilities_expense": {"label": "水电", "type": "number", "example": 300, "sensitivity": "sensitive"},
+        "medical_expense": {"label": "医疗", "type": "number", "example": 200, "sensitivity": "sensitive"},
+        "education_expense": {"label": "教育", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "entertainment_expense": {"label": "娱乐", "type": "number", "example": 500, "sensitivity": "sensitive"},
+        "insurance_expense": {"label": "保险", "type": "number", "example": 300, "sensitivity": "sensitive"},
+        "gift_expense": {"label": "人情", "type": "number", "example": 200, "sensitivity": "sensitive"},
+        "tax": {"label": "税费", "type": "number", "example": 0, "sensitivity": "sensitive"}
+      }
+    },
+    "income_cashflow": {
+      "name": "收入与现金流",
+      "fields": {
+        "salary_income": {"label": "工资", "type": "number", "example": 20000, "sensitivity": "sensitive"},
+        "bonus": {"label": "奖金", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "part_time_income": {"label": "兼职", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "investment_income": {"label": "投资收益", "type": "number", "example": 500, "sensitivity": "sensitive"},
+        "rental_income": {"label": "租金收入", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "other_income": {"label": "其他收入", "type": "number", "example": 0, "sensitivity": "sensitive"},
+        "monthly_income": {"label": "月收入", "type": "number", "example": 20500, "sensitivity": "sensitive"},
+        "annual_income": {"label": "年收入", "type": "number", "example": 246000, "sensitivity": "sensitive"},
+        "savings_rate": {"label": "储蓄率", "type": "number", "example": 0.3, "sensitivity": "sensitive"},
+        "budget": {"label": "预算", "type": "number", "example": 8000, "sensitivity": "sensitive"},
+        "cash_flow": {"label": "现金流", "type": "number", "example": 7000, "sensitivity": "sensitive"}
+      }
+    },
+    "legal_insurance": {
+      "name": "证件、保险与法律",
+      "fields": {
+        "id_card": {"label": "身份证", "type": "string", "example": "110101199001011234", "sensitivity": "highly_sensitive"},
+        "passport": {"label": "护照", "type": "string", "example": "E12345678", "sensitivity": "highly_sensitive"},
+        "driver_license": {"label": "驾照", "type": "string", "example": "110101199001011234", "sensitivity": "sensitive"},
+        "social_security_card": {"label": "社保卡", "type": "string", "example": "123456789", "sensitivity": "highly_sensitive"},
+        "medical_insurance": {"label": "医保", "type": "string", "example": "已参保", "sensitivity": "sensitive"},
+        "commercial_insurance": {"label": "商业保险", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "policy_no": {"label": "保单号", "type": "string", "example": "P123456789", "sensitivity": "sensitive"},
+        "contracts": {"label": "合同", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "will": {"label": "遗嘱", "type": "string", "example": "无", "sensitivity": "highly_sensitive"},
+        "tax_record": {"label": "纳税记录", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "legal_disputes": {"label": "法律纠纷", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "authorization": {"label": "授权文件", "type": "array", "example": [], "sensitivity": "sensitive"}
+      }
+    },
+    "digital_assets": {
+      "name": "设备与数字资产",
+      "fields": {
+        "accounts": {"label": "账号列表", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "password_manager": {"label": "密码管理器", "type": "string", "example": "Bitwarden", "sensitivity": "sensitive"},
+        "cloud_storage": {"label": "云盘", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "subscriptions": {"label": "订阅服务", "type": "array", "example": [], "sensitivity": "internal"},
+        "domains": {"label": "域名", "type": "array", "example": [], "sensitivity": "internal"},
+        "websites": {"label": "网站", "type": "array", "example": [], "sensitivity": "internal"},
+        "game_accounts": {"label": "游戏账号", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "virtual_currency": {"label": "虚拟货币", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "photos": {"label": "照片", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "videos": {"label": "视频", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "documents": {"label": "文档", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "backup_status": {"label": "备份状态", "type": "string", "example": "已备份", "sensitivity": "internal"},
+        "device_list": {"label": "设备清单", "type": "array", "example": [], "sensitivity": "sensitive"},
+        "data_export": {"label": "数据导出", "type": "string", "example": "2026-12-21", "sensitivity": "internal"}
+      }
+    },
+    "habits_interests": {
+      "name": "习惯、兴趣与目标",
+      "fields": {
+        "hobbies": {"label": "爱好", "type": "array", "example": [], "sensitivity": "internal"},
+        "reading": {"label": "阅读", "type": "array", "example": [], "sensitivity": "internal"},
+        "travel_history": {"label": "旅行足迹", "type": "array", "example": [], "sensitivity": "internal"},
+        "pets": {"label": "宠物", "type": "array", "example": [], "sensitivity": "internal"},
+        "sports": {"label": "运动", "type": "array", "example": [], "sensitivity": "internal"},
+        "music": {"label": "音乐", "type": "array", "example": [], "sensitivity": "internal"},
+        "movies": {"label": "影视", "type": "array", "example": [], "sensitivity": "internal"},
+        "daily_routine": {"label": "作息", "type": "object", "example": {}, "sensitivity": "internal"},
+        "personal_goal": {"label": "个人目标", "type": "string", "example": "保持健康", "sensitivity": "internal"},
+        "annual_plan": {"label": "年度计划", "type": "array", "example": [], "sensitivity": "internal"},
+        "habit_tracking": {"label": "习惯打卡", "type": "array", "example": [], "sensitivity": "internal"},
+        "mood": {"label": "情绪", "type": "string", "example": "平稳", "sensitivity": "sensitive"},
+        "journal": {"label": "日记", "type": "string", "example": "今日记录", "sensitivity": "sensitive"}
+      }
+    },
+    "security_privacy": {
+      "name": "安全与隐私",
+      "fields": {
+        "data_sensitivity": {"label": "敏感级别", "type": "string", "example": "internal", "sensitivity": "internal"},
+        "encryption": {"label": "加密方式", "type": "string", "example": "AES-256", "sensitivity": "internal"},
+        "backup_frequency": {"label": "备份频率", "type": "string", "example": "每周", "sensitivity": "internal"},
+        "access_permission": {"label": "访问权限", "type": "object", "example": {}, "sensitivity": "internal"},
+        "emergency_plan": {"label": "应急方案", "type": "string", "example": "联系紧急联系人", "sensitivity": "internal"},
+        "privacy_setting": {"label": "隐私设置", "type": "object", "example": {}, "sensitivity": "internal"},
+        "account_recovery": {"label": "账号恢复信息", "type": "object", "example": {}, "sensitivity": "highly_sensitive"},
+        "trusted_contacts": {"label": "可信联系人", "type": "array", "example": [], "sensitivity": "sensitive"}
+      }
+    }
+  },
+  "templates": {
+    "electronic_device": {
+      "label": "电子设备单条记录",
+      "fields": {
+        "device_type": {"label": "设备类型", "type": "string", "example": "手机", "sensitivity": "internal"},
+        "brand_model": {"label": "品牌型号", "type": "string", "example": "iPhone 15", "sensitivity": "internal"},
+        "serial_no": {"label": "序列号", "type": "string", "example": "SN123456789", "sensitivity": "highly_sensitive"},
+        "purchase_date": {"label": "购买日期", "type": "date", "example": "2026-01-01", "sensitivity": "internal"},
+        "purchase_price": {"label": "购买价", "type": "number", "example": 5999, "sensitivity": "sensitive"},
+        "warranty_until": {"label": "保修到期", "type": "date", "example": "2027-01-01", "sensitivity": "internal"},
+        "current_value": {"label": "当前估值", "type": "number", "example": 4500, "sensitivity": "sensitive"}
+      }
+    }
+  }
+}

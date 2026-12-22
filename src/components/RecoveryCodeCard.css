@@ -1,0 +1,130 @@
+.rc {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rc-paper {
+  padding: 16px 18px 18px;
+}
+
+.rc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cream-dim);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.rc-head svg {
+  color: var(--coral);
+}
+
+.rc-copy {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--cream-ink);
+  background: rgba(120, 90, 40, 0.1);
+  border: 1px solid rgba(120, 90, 40, 0.22);
+  transition: background var(--dur-fast), transform var(--dur-fast);
+}
+.rc-copy:hover {
+  background: rgba(120, 90, 40, 0.2);
+}
+.rc-copy:active {
+  transform: scale(0.94);
+}
+
+.rc-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.rc-group {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cream-ink);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(120, 90, 40, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  user-select: all;
+}
+
+.rc-note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--cream-dim);
+}
+
+/* checkbox row */
+.rc-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+.rc-confirm input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.rc-box {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--bg) 70%, var(--panel));
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-press);
+  transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+.rc-box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border-right: 2px solid var(--mint-ink);
+  border-bottom: 2px solid var(--mint-ink);
+  transform: rotate(40deg) scale(0.4);
+  opacity: 0;
+  transition: transform var(--dur) var(--ease-spring), opacity var(--dur-fast);
+}
+.rc-confirm input:checked + .rc-box {
+  background: linear-gradient(180deg, var(--mint), var(--mint-strong));
+  border-color: var(--mint-strong);
+}
+.rc-confirm input:checked + .rc-box::after {
+  transform: rotate(40deg) scale(1);
+  opacity: 1;
+}
+.rc-confirm input:focus-visible + .rc-box {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+.rc-confirm:hover {
+  color: var(--ink);
+}
+.rc-confirm:active .rc-box {
+  transform: scale(0.92);
+}

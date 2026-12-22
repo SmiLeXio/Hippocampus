@@ -1,0 +1,214 @@
+.so-root {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh 20px 40px;
+  pointer-events: none;
+}
+.so-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  animation: fade-in 180ms ease-out both;
+  pointer-events: auto;
+}
+.so-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--panel-3), var(--panel));
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* ---------- input ---------- */
+.so-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.so-input-icon {
+  flex: none;
+  color: var(--mint);
+}
+.so-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: text;
+}
+.so-input:focus {
+  outline: none;
+}
+.so-input::placeholder {
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+.so-kbd {
+  flex: none;
+}
+
+/* ---------- results ---------- */
+.so-results {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.so-section-label {
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+.so-empty {
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+
+.so-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 10px;
+  border-radius: 13px;
+  text-align: left;
+  border: 1px solid transparent;
+  transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+.so-row:hover {
+  background: var(--panel-2);
+}
+.so-row.sel {
+  background: linear-gradient(90deg, var(--mint-soft), transparent 88%), var(--panel-2);
+  border-color: color-mix(in srgb, var(--mint) 34%, transparent);
+}
+.so-row:active {
+  transform: scale(0.995);
+}
+.so-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--mint);
+  background: var(--mint-soft);
+  border: 1px solid color-mix(in srgb, var(--mint) 24%, transparent);
+}
+.so-row.unfilled .so-icon {
+  color: var(--ink-faint);
+  background: var(--panel-3);
+  border-color: var(--line);
+}
+.so-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.so-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.so-preview {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.so-row.unfilled .so-label {
+  color: var(--ink-dim);
+  font-weight: 600;
+}
+.so-cat {
+  flex: none;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.so-lock {
+  flex: none;
+  height: 20px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1px solid color-mix(in srgb, var(--amber) 32%, transparent);
+}
+.so-enter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  color: var(--mint);
+  background: var(--mint-soft);
+  animation: pop-in 200ms var(--ease-spring) both;
+}
+.so-mark {
+  background: color-mix(in srgb, var(--mint) 34%, transparent);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 0 1px;
+}
+
+/* ---------- footer ---------- */
+.so-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+.so-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.so-count {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .so-root {
+    padding: 6vh 12px 24px;
+  }
+  .so-cat {
+    display: none;
+  }
+}

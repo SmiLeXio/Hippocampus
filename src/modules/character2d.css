@@ -1,0 +1,256 @@
+/* 2.5D layered character ("2 渲染 3") */
+.c2d {
+  --px: 0;
+  --py: 0;
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 30%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1200px;
+  perspective-origin: 50% 42%;
+  touch-action: none;
+}
+
+/* ambient glow in the outfit's accent colour */
+.c2d-aura {
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  background: radial-gradient(
+    46% 42% at 50% 60%,
+    color-mix(in srgb, var(--accent, var(--mint)) 30%, transparent),
+    transparent 70%
+  );
+  filter: blur(6px);
+  animation: c2d-aura 5.2s ease-in-out infinite;
+}
+
+/* 2D "pedestal": glowing rings drawn with CSS */
+.c2d-rings {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  width: 380px;
+  height: 92px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.c2d-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--accent, var(--mint)) 46%, transparent);
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--accent, var(--mint)) 30%, transparent),
+    inset 0 0 30px color-mix(in srgb, var(--accent, var(--mint)) 18%, transparent);
+}
+.c2d-ring-a {
+  inset: 0;
+  animation: c2d-ring-pulse 4.8s ease-in-out infinite;
+}
+.c2d-ring-b {
+  inset: 18% 14%;
+  border-color: color-mix(in srgb, var(--accent, var(--mint)) 30%, transparent);
+  animation: c2d-ring-pulse 4.8s ease-in-out infinite 1.2s;
+}
+.c2d-ring-core {
+  position: absolute;
+  inset: 30% 24%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--accent, var(--mint)) 30%, transparent),
+    transparent 72%
+  );
+  filter: blur(2px);
+}
+.c2d-ground {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  width: 232px;
+  height: 28px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 72%);
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* tilt container: real CSS 3D */
+.c2d-tilt {
+  position: absolute;
+  inset: 12px 0 58px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 260ms var(--ease-out);
+  will-change: transform;
+  z-index: 1;
+}
+.c2d-scale {
+  height: 100%;
+  aspect-ratio: 941 / 1672;
+  transform-style: preserve-3d;
+  transform-origin: 50% 96%;
+  transition: transform 600ms var(--ease-out);
+}
+.c2d-figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  animation:
+    c2d-outfit-in 560ms var(--ease-out) both,
+    c2d-breathe 4.8s ease-in-out 580ms infinite;
+}
+.c2d-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform:
+    translate3d(
+      calc(var(--px) * var(--d, 0) * 2.4px),
+      calc(var(--py) * var(--d, 0) * -1.8px),
+      calc(var(--d, 0) * 6px)
+    )
+    scale(calc(1 - var(--d, 0) * 0.0046));
+  transition: transform 200ms var(--ease-out);
+  will-change: transform;
+}
+.c2d-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.28));
+}
+.c2d-img-hair {
+  transform-origin: 50% 16%;
+  animation: c2d-sway 5.6s ease-in-out infinite;
+}
+
+/* light sweep following the pointer */
+.c2d-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(
+      360px 440px at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.92),
+      rgba(255, 255, 255, 0) 62%
+    ),
+    linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.18) 50%, transparent 58%);
+  transition: background 120ms linear;
+}
+
+/* floating dust */
+.c2d-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.c2d-particles span {
+  position: absolute;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent, var(--mint)) 80%, white);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent, var(--mint)) 60%, transparent);
+  opacity: 0;
+  animation: c2d-float 7s linear infinite;
+}
+
+@keyframes c2d-breathe {
+  0%,
+  100% {
+    transform: scaleY(1) translateY(0);
+  }
+  50% {
+    transform: scaleY(1.008) translateY(-2px);
+  }
+}
+@keyframes c2d-outfit-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes c2d-sway {
+  0%,
+  100% {
+    transform: rotate(-1.1deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.1deg) translateY(-1.2px);
+  }
+}
+@keyframes c2d-aura {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes c2d-ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+@keyframes c2d-float {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-74px) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c2d-aura,
+  .c2d-ring,
+  .c2d-figure,
+  .c2d-img-hair,
+  .c2d-particles span {
+    animation: none !important;
+  }
+  .c2d-tilt,
+  .c2d-layer,
+  .c2d-scale {
+    transition: none;
+  }
+  .c2d-sheen {
+    display: none;
+  }
+}

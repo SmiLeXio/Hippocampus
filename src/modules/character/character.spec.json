@@ -1,0 +1,171 @@
+{
+  "name": "hippocampus-character-v2",
+  "summary": "素体 + 可开关服装层 的角色重建（layered base body），比例与配色取自 layers/*.png 参考图层。",
+  "units": "metres, Y up, character faces +Z, character's own left is +X, soles on y = 0",
+  "height": {
+    "hairTop": 1.741,
+    "skullTop": 1.689,
+    "chin": 1.479,
+    "headCenterY": 1.588,
+    "shoulderY": 1.352,
+    "waistY": 1.0,
+    "crotchY": 0.782,
+    "kneeY": 0.496,
+    "ankleY": 0.108,
+    "characterHeightM": 1.74
+  },
+  "referenceLayers": {
+    "source": "src/modules/character/layers/",
+    "canvas": [941, 1672],
+    "pxPerMetre": 889,
+    "centreColumnPx": 330,
+    "groundRowPx": 1580,
+    "stackOrder": ["body", "tee", "pants", "cardigan", "shoes", "glasses", "hair"],
+    "note": "图层 PNG 只作参考，运行时不加载任何图片；几何全部解析生成，纹理全部运行时 CanvasTexture 绘制。"
+  },
+  "api": {
+    "file": "createCharacterModel.ts",
+    "exports": [
+      "LayerName",
+      "BulkTarget",
+      "CharacterBulk",
+      "CharacterRig",
+      "OUTFIT_PRESETS",
+      "CHARACTER_HEIGHT_M",
+      "createCharacterRig",
+      "createCharacterModel"
+    ],
+    "rig": {
+      "root": "THREE.Group",
+      "setBulk": "(bulk: BulkTarget) => void  // height / torso / belly / limbs / head",
+      "update": "(dt: number) => void  // 累积时间，呼吸 + 头部微晃 + 头发摆动 + 体形缓动",
+      "setLayer": "(name: LayerName, visible: boolean) => void",
+      "setOutfit": "(id: string) => void",
+      "dispose": "() => void  // 遍历 root 释放几何 + 材质 + 纹理"
+    },
+    "outfits": [
+      { "id": "cardigan", "label": "开衫套装", "layers": ["body", "hair", "glasses", "tee", "cardigan", "pants", "shoes"] },
+      { "id": "base", "label": "素体", "layers": ["body", "hair", "glasses"] }
+    ]
+  },
+  "layers": {
+    "body": {
+      "group": "layer-body",
+      "parts": [
+        "skull (sculptEllipsoid + painted face texture)",
+        "nose wedge",
+        "ears ×2",
+        "neck loft",
+        "torso loft (shoulders 1.404 → hips 0.952)",
+        "pelvis loft",
+        "boxer briefs (shell + waistband + 2 leg cuffs)",
+        "arms ×2 (deltoid cap → elbow → wrist)",
+        "hands ×2 (palm + 4 fingers + thumb)",
+        "legs ×2 (hip → knee → ankle)",
+        "bare feet ×2"
+      ],
+      "face": {
+        "texture": "faceTexture.ts — 2048×1024 equirect canvas, u = 0.25 + azimuth/2π, v = 0.5 − elevation/π",
+        "painted": [
+          "睁开的棕色杏眼（巩膜 + 虹膜渐变 + 瞳孔 + 双高光 + 上睫毛线 + 双眼皮折线 + 下眼睑）",
+          "粗眉（锥形填充带，内粗外细）",
+          "闭嘴浅笑（上扬嘴角 + 下唇高光 + 上唇阴影）",
+          "腮红、鼻下阴影与鼻孔、鼻梁高光、下巴高光"
+        ],
+        "layoutRadians": {
+          "eyeAzimuth": 0.42,
+          "eyeElevation": -0.15,
+          "eyeHalfWidth": 0.3,
+          "irisRadius": 0.186,
+          "browSpan": [0.13, 0.8],
+          "mouthElevation": [-0.51, -0.48]
+        }
+      }
+    },
+    "hair": {
+      "cap": "sculptEllipsoid r=(0.117,0.119,0.118) centred (0,0.028,-0.006)，发际线参数 -0.45 + 1.22·front − 0.05·|x|",
+      "locks": 34,
+      "lockProfile": "sweptLock, taperPower 1.15, flatten 0.46, 12 stations × 7 radial",
+      "groups": ["刘海 10 束（向角色右侧扫）", "头顶 8 束（偏分）", "两侧 4 束", "后颈 3 束", "翘起碎发 4 束"]
+    },
+    "glasses": {
+      "rim": "TorusGeometry r=0.0305 tube 0.0019",
+      "lens": "CircleGeometry r=0.0299, 透明镜片带反光带贴图",
+      "lensCentre": [0.04, -0.014, 0.108],
+      "bridge": "sweptLock",
+      "temples": "sweptLock 沿太阳穴到耳上"
+    },
+    "tee": {
+      "shell": "loft 0.952 → 1.394, 40 radial",
+      "hemLift": "前中上提 0.048（露出裤腰），后侧 0.012",
+      "collar": "yoke loft 1.378 → 1.406 + TorusGeometry 罗纹领圈",
+      "sleeves": "短袖 tube ×2"
+    },
+    "pants": {
+      "hip": "loft 0.782 → 1.0, 34 radial",
+      "legs": "tube ×2 髋 → 膝 → 卷边裤脚, 22 radial",
+      "belt": "loft 0.978 → 1.003 + 金属小扣",
+      "fly": "细长盒",
+      "cuff": "裤腿末端管壁外扩（单段卷边，不用额外环）"
+    },
+    "cardigan": {
+      "shell": "loft 0.848 → 1.448, 46 radial, 前襟不对称开口（-X 门襟跨过中线）",
+      "sections": 12,
+      "placket": "两条带贴边管的门襟（贴面 0.006 偏移）",
+      "buttons": 5,
+      "collar": "单条 swept tube 绕颈并折出两个领尖",
+      "pocket": "左胸贴袋（loft 曲面贴片 y 1.168–1.266）",
+      "sleeves": "tube ×2 至肘下 + 双圈卷袖口"
+    },
+    "shoes": {
+      "upper": "loft 黑帆布高帮, 28 radial",
+      "sole": "白色橡胶底 + 黑色 foxing 线",
+      "toeCap": "白色橡胶包头（同 y 剖面 +0.002 偏移，避免 z-fighting）",
+      "laces": "6 组白色鞋带贴在脚背曲面",
+      "collar": "TorusGeometry + 白鞋舌"
+    }
+  },
+  "pose": {
+    "head": { "pivot": [0, 1.462, 0.004], "euler": [0.035, -0.26, 0.26], "note": "向右倾 + 向右转 + 微低头" },
+    "armLeft": { "shoulder": [0.14, 1.348, 0.004], "elbow": [0.154, 1.052, 0.022], "wrist": [0.182, 0.82, 0.03], "note": "自然下垂略外展" },
+    "armRight": { "shoulder": [-0.152, 1.362, 0.002], "elbow": [-0.202, 1.078, 0.026], "wrist": [-0.098, 0.906, 0.056], "note": "屈肘，手插裤袋（bend 0.62）" },
+    "legLeft": { "hip": [0.072, 0.868, -0.002], "knee": [0.15, 0.496, 0.014], "ankle": [0.244, 0.108, 0.01], "footYaw": 0.85 },
+    "legRight": { "hip": [-0.072, 0.868, -0.002], "knee": [-0.076, 0.496, 0.014], "ankle": [-0.079, 0.108, 0.006], "footYaw": -0.12 }
+  },
+  "materials": {
+    "file": "materials.ts",
+    "skin": "#f2c3a1",
+    "hair": "#2b2426",
+    "tee": "#eadfd6",
+    "cardigan": "#2e2b2d",
+    "pants": "#272326",
+    "underwear": "#eae2e1",
+    "shoeCanvas": "#24222a",
+    "shoeRubber": "#eeebe3",
+    "shoeLine": "#1c1a1e",
+    "glassesFrame": "#39332d metal 0.9",
+    "lens": "transparent 0.42 + 反光带 CanvasTexture",
+    "note": "布料用运行期生成的织纹法线图 + 交织反照率图；所有纹理登记在 materials.textures 里随 dispose 释放。"
+  },
+  "budget": {
+    "triangles": 32180,
+    "limit": 70000
+  },
+  "verification": {
+    "scaffold": "E:/tools/img2-work2 (bun build entry.ts --external three → Chrome headless --screenshot)",
+    "rounds": [
+      "r2: 首版，发现开衫法线反向（剖面降序）+ 颈部穿出下颌",
+      "r3-r5: 素体重做（肩部圆弧、短裤改管口、手插袋）、面部贴图放大眼睛/上移嘴",
+      "r6: 发束重排（薄束 + 大帽体）、裤腰加宽包住内裤、裤脚卷边改单段",
+      "r7-r9: 领子改单条折叠领、贴袋改曲面贴片、门襟贴面偏移、手肘弯折（bend）",
+      "r10-r14: 鞋带贴脚背、发束收细加量、肩线收窄"
+    ],
+    "comparedWith": ["layers/00_body.png（素体正面）", "layers/composite_preview.png（全套正面）", "3/4 与侧面视图"]
+  },
+  "knownGaps": [
+    "头发是解析发束 + 帽体，蓬松感接近但缺少参考里那种细碎发丝质感",
+    "开衫门襟带在正面仍略像一条带子贴边，不像真布料折叠",
+    "内裤/裤腰的交界在极端 bulk（体重拉到最大）时会有轻微穿插",
+    "角色头发灰化（年龄）这一版没有实现：rig 接口按需求收敛为 6 个成员，不再暴露 materials"
+  ]
+}

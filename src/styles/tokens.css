@@ -1,0 +1,125 @@
+/* Hippocampus design tokens — neutral charcoal base + mint accent
+   Dark:  background #1a1a1e (rgb 26,26,30)
+   Light: sidebar/topbar #f6f6f6 (rgb 246,246,246), content #ffffff (rgb 255,255,255) */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #1a1a1e;
+  --chrome: #1a1a1e;
+  --bg-glow-1: rgba(255, 255, 255, 0);
+  --bg-glow-2: rgba(255, 255, 255, 0);
+  --bg-glow-3: rgba(255, 255, 255, 0);
+
+  --panel: #202025;
+  --panel-2: #24242a;
+  --panel-3: #2b2b32;
+  --panel-solid: #202025;
+
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.18);
+
+  --ink: #f2f2f5;
+  --ink-dim: #a7a7b2;
+  --ink-faint: #6e6e79;
+
+  --mint: #2fd9b4;
+  --mint-strong: #1fc2a0;
+  --mint-deep: #0f7f6c;
+  --mint-soft: rgba(47, 217, 180, 0.14);
+  --mint-ink: #052a25;
+
+  --cream: #f6efe0;
+  --cream-2: #eadfc6;
+  --cream-3: #d8c8a5;
+  --cream-ink: #33291a;
+  --cream-dim: #7a6a4f;
+
+  --leather: #3d2415;
+  --leather-2: #5a3520;
+  --leather-3: #26150b;
+  --leather-stitch: #c79a5b;
+
+  --coral: #ff7d6b;
+  --coral-soft: rgba(255, 125, 107, 0.16);
+  --amber: #ffc857;
+  --amber-soft: rgba(255, 200, 87, 0.16);
+  --violet: #9b8cff;
+  --violet-soft: rgba(155, 140, 255, 0.16);
+  --blue: #5aa9ff;
+  --blue-soft: rgba(90, 169, 255, 0.16);
+  --rose: #ff6f9c;
+
+  --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.42);
+  --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-press: inset 0 2px 6px rgba(0, 0, 0, 0.38);
+  --glow-mint: 0 0 0 1px rgba(47, 217, 180, 0.35), 0 0 32px rgba(47, 217, 180, 0.22);
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-full: 999px;
+
+  --font-sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur: 260ms;
+  --dur-slow: 520ms;
+
+  --sidebar-w: 248px;
+  --topbar-h: 56px;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --chrome: #f6f6f6;
+  --bg-glow-1: rgba(255, 255, 255, 0);
+  --bg-glow-2: rgba(255, 255, 255, 0);
+  --bg-glow-3: rgba(255, 255, 255, 0);
+
+  --panel: #ffffff;
+  --panel-2: #fafafa;
+  --panel-3: #f1f1f3;
+  --panel-solid: #ffffff;
+
+  --line: rgba(0, 0, 0, 0.085);
+  --line-strong: rgba(0, 0, 0, 0.18);
+
+  --ink: #1c1c21;
+  --ink-dim: #5b5b67;
+  --ink-faint: #8f8f9b;
+
+  --mint: #0fa98c;
+  --mint-strong: #0b8f76;
+  --mint-deep: #08604f;
+  --mint-soft: rgba(15, 169, 140, 0.12);
+  --mint-ink: #ffffff;
+
+  --cream: #fffaf0;
+  --cream-2: #f3e9d4;
+  --cream-3: #e2d3b4;
+  --cream-ink: #2f2517;
+  --cream-dim: #7c6c50;
+
+  --coral: #e65a48;
+  --coral-soft: rgba(230, 90, 72, 0.12);
+  --amber: #d99a1f;
+  --amber-soft: rgba(217, 154, 31, 0.14);
+  --violet: #6d5ce0;
+  --violet-soft: rgba(109, 92, 224, 0.12);
+  --blue: #2f7fe0;
+  --blue-soft: rgba(47, 127, 224, 0.12);
+  --rose: #d94c7c;
+
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(0, 0, 0, 0.055);
+  --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.18);
+  --shadow-press: inset 0 1px 3px rgba(0, 0, 0, 0.09);
+  --glow-mint: 0 0 0 1px rgba(15, 169, 140, 0.35), 0 0 26px rgba(15, 169, 140, 0.18);
+}

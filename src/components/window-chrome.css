@@ -1,0 +1,43 @@
+/* Custom frameless-window chrome */
+.win-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  --app-region: no-drag;
+}
+.win-btn {
+  width: 34px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--ink-dim);
+  transition: background var(--dur-fast), color var(--dur-fast), transform var(--dur-fast);
+}
+.win-btn:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  color: var(--ink);
+}
+.win-btn:active {
+  transform: scale(0.92);
+}
+.win-btn.win-close:hover {
+  background: #e81123;
+  color: #fff;
+}
+.win-controls-floating {
+  position: fixed;
+  top: 8px;
+  right: 10px;
+  z-index: 420;
+}
+.window-drag-strip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  z-index: 380;
+  --app-region: drag;
+}

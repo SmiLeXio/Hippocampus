@@ -1,0 +1,101 @@
+{
+  "canvas": [
+    941,
+    1672
+  ],
+  "stackOrder": [
+    "body",
+    "tee",
+    "pants",
+    "cardigan",
+    "shoes",
+    "glasses",
+    "hair"
+  ],
+  "layers": {
+    "body": {
+      "file": "00_body.png",
+      "label": "素体（无发、无眼镜、白色平角内裤）",
+      "type": "body",
+      "bbox": [
+        97,
+        79,
+        744,
+        1579
+      ],
+      "alphaPct": 19.67
+    },
+    "tee": {
+      "file": "01_tee.png",
+      "label": "米白圆领T恤",
+      "type": "layer",
+      "bbox": [
+        151,
+        337,
+        475,
+        738
+      ],
+      "alphaPct": 5.29
+    },
+    "pants": {
+      "file": "02_pants.png",
+      "label": "黑色修身束脚裤",
+      "type": "layer",
+      "bbox": [
+        212,
+        693,
+        603,
+        1430
+      ],
+      "alphaPct": 8.77
+    },
+    "cardigan": {
+      "file": "03_cardigan.png",
+      "label": "炭黑开衫（卷袖、贴袋、纽扣）",
+      "type": "layer",
+      "bbox": [
+        92,
+        292,
+        533,
+        846
+      ],
+      "alphaPct": 8.47
+    },
+    "shoes": {
+      "file": "04_shoes.png",
+      "label": "黑白帆布鞋",
+      "type": "layer",
+      "bbox": [
+        215,
+        1422,
+        773,
+        1583
+      ],
+      "alphaPct": 2.07
+    },
+    "glasses": {
+      "file": "05_glasses.png",
+      "label": "圆框眼镜",
+      "type": "layer",
+      "bbox": [
+        210,
+        146,
+        384,
+        216
+      ],
+      "alphaPct": 0.1
+    },
+    "hair": {
+      "file": "06_hair.png",
+      "label": "黑色微卷短发",
+      "type": "layer",
+      "bbox": [
+        168,
+        33,
+        418,
+        257
+      ],
+      "alphaPct": 1.46
+    }
+  }
+}
